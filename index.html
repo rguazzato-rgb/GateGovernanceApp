@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GateGovernanceApp · Stage-Gate AI Governance Board · GEWISS</title>
+<meta name="description" content="La board AI multi-agente che porta i decision gate di GEWISS al comitato senza sorprese: coerenza cross-documento, impatto su NPV e time-to-market, What-If in tempo reale." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0e1726; --bg2:#1a2742; --card:#16213a; --card2:#1d2b4d;
+    --accent:#fca311; --accent-soft:rgba(252,163,11,.14);
+    --text:#e8ecf4; --muted:#9aa7bd; --line:rgba(255,255,255,.08);
+    --go:#1f9d6b; --action:#e0922f; --nogo:#d6455d;
+    --serif:'Fraunces',Georgia,serif; --sans:'Archivo',system-ui,sans-serif; --mono:'JetBrains Mono',monospace;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--text); font-family:var(--sans);
+    line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+    background-image:
+      radial-gradient(900px 500px at 12% -8%, #21345c 0%, rgba(26,39,66,0) 55%),
+      radial-gradient(800px 600px at 100% 0%, rgba(252,163,11,.10) 0%, rgba(14,23,38,0) 50%);
+    background-attachment:fixed;
+  }
+  /* grain + grid texture overlay */
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:1; opacity:.4;
+    background-image:
+      linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(ellipse 100% 70% at 50% 0%, #000 30%, transparent 80%);
+  }
+  ::selection{background:var(--accent);color:#0e1726}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;position:relative;z-index:2}
+  .mono{font-family:var(--mono)}
+  .kicker{
+    font-family:var(--mono); font-size:.72rem; letter-spacing:.28em; text-transform:uppercase;
+    color:var(--accent); display:inline-flex; align-items:center; gap:10px;
+  }
+  .kicker::before{content:"";width:26px;height:1px;background:var(--accent);display:inline-block}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky; top:0; z-index:50; backdrop-filter:blur(14px);
+    background:rgba(14,23,38,.72); border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex;align-items:center;gap:20px;height:64px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:.2px}
+  .brand .glyph{
+    width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:1rem;
+    background:linear-gradient(135deg,var(--card2),#2a3f6e);border:1px solid rgba(252,163,11,.3);
+  }
+  .nav-links{display:flex;gap:26px;margin-left:auto}
+  .nav-links a{color:var(--muted);font-size:.9rem;transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+  .btn{
+    font-family:var(--sans);font-weight:600;font-size:.9rem;border-radius:10px;padding:10px 18px;
+    cursor:pointer;border:1px solid transparent;transition:transform .15s,box-shadow .2s,background .2s;
+    display:inline-flex;align-items:center;gap:9px;white-space:nowrap;
+  }
+  .btn-primary{background:var(--accent);color:#10182a;box-shadow:0 8px 24px rgba(252,163,11,.28)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(252,163,11,.42)}
+  .btn-ghost{background:rgba(255,255,255,.04);color:var(--text);border-color:var(--line)}
+  .btn-ghost:hover{border-color:rgba(252,163,11,.4);transform:translateY(-2px)}
+  @media(max-width:820px){.nav-links{display:none}}
+
+  /* ---------- hero ---------- */
+  header{padding:84px 0 60px;position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  @media(max-width:920px){.hero-grid{grid-template-columns:1fr;gap:40px}}
+  h1{
+    font-family:var(--serif);font-weight:600;font-size:clamp(2.6rem,6vw,4.3rem);
+    line-height:1.02;letter-spacing:-.02em;margin:22px 0 18px;
+  }
+  h1 .em{font-style:italic;color:var(--accent)}
+  .lede{font-size:1.12rem;color:#c7d1e4;max-width:34ch;margin-bottom:30px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:30px}
+  .hero-meta{display:flex;gap:26px;flex-wrap:wrap;font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+  .hero-meta b{color:var(--text);font-weight:500}
+
+  /* signal chip */
+  .signal{display:inline-flex;align-items:center;gap:9px;padding:6px 14px;border-radius:999px;
+    font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;font-weight:500}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block;position:relative}
+  .dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;opacity:.4;animation:pulse 2.4s ease-out infinite}
+  @keyframes pulse{0%{transform:scale(.6);opacity:.5}100%{transform:scale(1.9);opacity:0}}
+
+  /* hero decision card */
+  .decision-card{
+    background:linear-gradient(150deg,var(--card) 0%,var(--card2) 100%);
+    border:1px solid var(--line);border-radius:22px;padding:26px;position:relative;
+    box-shadow:0 30px 70px rgba(0,0,0,.45);overflow:hidden;
+  }
+  .decision-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--nogo),var(--action),var(--go))}
+  .dc-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
+  .dc-title{font-size:.82rem;color:var(--muted);font-family:var(--mono);letter-spacing:.05em}
+  .dc-project{font-family:var(--serif);font-size:1.45rem;font-weight:600;margin-top:3px}
+  .gauge{display:flex;align-items:baseline;gap:6px;margin:6px 0 16px}
+  .gauge .n{font-family:var(--mono);font-size:3.4rem;font-weight:700;line-height:1;color:var(--nogo)}
+  .gauge .d{font-family:var(--mono);color:var(--muted);font-size:1.1rem}
+  .meter{height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin-bottom:20px}
+  .meter>i{display:block;height:100%;width:56%;border-radius:99px;
+    background:linear-gradient(90deg,var(--nogo),var(--action))}
+  .agent-rows{display:flex;flex-direction:column;gap:9px}
+  .ar{display:flex;align-items:center;gap:11px;font-size:.9rem}
+  .ar .em{font-size:1.05rem;width:24px;text-align:center}
+  .ar .nm{flex:1;color:#cdd6e8}
+  .ar .sc{font-family:var(--mono);font-weight:700;font-size:.92rem}
+
+  /* ---------- section scaffold ---------- */
+  section{padding:78px 0;position:relative}
+  .sec-head{max-width:640px;margin-bottom:46px}
+  h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.9rem,3.6vw,2.7rem);
+    line-height:1.1;letter-spacing:-.015em;margin:16px 0 14px}
+  .sec-head p{color:var(--muted);font-size:1.04rem}
+  .divider{height:1px;background:linear-gradient(90deg,var(--line),transparent);margin:0}
+
+  /* ---------- pains ---------- */
+  .pain-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  @media(max-width:760px){.pain-grid{grid-template-columns:1fr}}
+  .pain{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;
+    position:relative;transition:transform .2s,border-color .2s,box-shadow .2s;overflow:hidden;
+  }
+  .pain:hover{transform:translateY(-4px);border-color:rgba(214,69,93,.4);box-shadow:0 18px 40px rgba(0,0,0,.4)}
+  .pain .idx{font-family:var(--mono);font-size:.74rem;color:var(--nogo);letter-spacing:.1em}
+  .pain h3{font-family:var(--sans);font-weight:700;font-size:1.12rem;margin:10px 0 8px}
+  .pain p{color:var(--muted);font-size:.93rem}
+  .pain .cost{margin-top:14px;font-family:var(--mono);font-size:.8rem;color:#e6b27a;
+    border-top:1px dashed var(--line);padding-top:12px}
+
+  /* ---------- board / agents ---------- */
+  .board-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media(max-width:920px){.board-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:480px){.board-grid{grid-template-columns:1fr}}
+  .agent{
+    background:linear-gradient(160deg,var(--card),rgba(22,33,58,.6));
+    border:1px solid var(--line);border-radius:15px;padding:20px;transition:transform .2s,border-color .2s;
+    position:relative;
+  }
+  .agent:hover{transform:translateY(-4px);border-color:rgba(252,163,11,.35)}
+  .agent.lead{grid-column:span 4;display:flex;align-items:center;gap:20px;background:linear-gradient(120deg,var(--card2),#243a63)}
+  @media(max-width:920px){.agent.lead{grid-column:span 2}}
+  @media(max-width:480px){.agent.lead{grid-column:span 1;flex-direction:column;align-items:flex-start}}
+  .agent .em{font-size:1.7rem;display:block;margin-bottom:12px}
+  .agent.lead .em{margin-bottom:0;font-size:2.2rem}
+  .agent .role{font-weight:700;font-size:1rem;line-height:1.2}
+  .agent .raci{font-family:var(--mono);font-size:.68rem;color:var(--accent);letter-spacing:.06em;
+    text-transform:uppercase;margin-top:4px}
+  .agent .desc{color:var(--muted);font-size:.84rem;margin-top:10px}
+  .agent.lead .desc{max-width:none}
+  .agent .sig{position:absolute;top:18px;right:18px}
+
+  /* ---------- features / how it works ---------- */
+  .feat{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  @media(max-width:820px){.feat{grid-template-columns:1fr}}
+  .fcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;
+    transition:transform .2s,border-color .2s;position:relative;overflow:hidden}
+  .fcard:hover{transform:translateY(-4px);border-color:rgba(252,163,11,.32)}
+  .fcard .ic{font-size:1.5rem;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;
+    background:var(--accent-soft);border:1px solid rgba(252,163,11,.25);margin-bottom:16px}
+  .fcard h3{font-family:var(--serif);font-weight:600;font-size:1.35rem;margin-bottom:10px}
+  .fcard p{color:var(--muted);font-size:.95rem}
+  .fcard ul{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:7px}
+  .fcard li{font-size:.88rem;color:#cdd6e8;padding-left:22px;position:relative}
+  .fcard li::before{content:"→";position:absolute;left:0;color:var(--accent);font-family:var(--mono)}
+
+  /* pipeline strip */
+  .pipe{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin-bottom:46px;
+    border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+  .pstep{flex:1;min-width:150px;padding:18px 20px;border-right:1px solid var(--line);position:relative}
+  .pstep:last-child{border-right:none}
+  .pstep .pn{font-family:var(--mono);font-size:.7rem;color:var(--accent);letter-spacing:.1em}
+  .pstep .pt{font-weight:700;margin-top:6px;font-size:.98rem}
+  .pstep .pd{color:var(--muted);font-size:.8rem;margin-top:4px}
+
+  /* ---------- proof / before-after ---------- */
+  .proof{background:linear-gradient(150deg,#14223e,#0f1a30);border:1px solid var(--line);
+    border-radius:24px;padding:42px;position:relative;overflow:hidden}
+  .proof::after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;
+    background:radial-gradient(circle,rgba(252,163,11,.12),transparent 70%);top:-120px;right:-80px}
+  .ba{display:grid;grid-template-columns:1fr auto 1fr;gap:26px;align-items:center;margin-top:8px}
+  @media(max-width:820px){.ba{grid-template-columns:1fr;gap:18px}}
+  .ba-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;position:relative}
+  .ba-card.v1{border-color:rgba(214,69,93,.35)}
+  .ba-card.v2{border-color:rgba(31,157,107,.4)}
+  .ba-tag{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+  .ba-verdict{font-family:var(--serif);font-size:1.5rem;font-weight:600;margin:8px 0 18px}
+  .ba-npv{font-family:var(--mono);font-size:2.5rem;font-weight:700;line-height:1}
+  .ba-sub{color:var(--muted);font-size:.86rem;margin-top:8px}
+  .ba-list{margin-top:18px;display:flex;flex-direction:column;gap:8px;font-size:.85rem;color:#cdd6e8}
+  .ba-list span{padding-left:20px;position:relative}
+  .v1 .ba-list span::before{content:"✕";position:absolute;left:0;color:var(--nogo)}
+  .v2 .ba-list span::before{content:"✓";position:absolute;left:0;color:var(--go)}
+  .ba-arrow{display:grid;place-items:center;text-align:center}
+  .ba-arrow .swing{font-family:var(--mono);font-weight:700;font-size:1.3rem;color:var(--accent)}
+  .ba-arrow .lbl{font-family:var(--mono);font-size:.68rem;color:var(--muted);letter-spacing:.1em;margin-top:6px;max-width:120px}
+  .ba-arrow .a{font-size:1.8rem;color:var(--accent);margin:10px 0}
+  @media(max-width:820px){.ba-arrow .a{transform:rotate(90deg)}}
+
+  /* stat strip */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+  @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{text-align:left;padding:20px;border-left:3px solid var(--accent);background:rgba(255,255,255,.02);border-radius:0 12px 12px 0}
+  .stat .v{font-family:var(--mono);font-size:2rem;font-weight:700;line-height:1}
+  .stat .l{color:var(--muted);font-size:.82rem;margin-top:8px}
+
+  /* ---------- tech ---------- */
+  .tech{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  @media(max-width:820px){.tech{grid-template-columns:1fr}}
+  .stack{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+  .chip{font-family:var(--mono);font-size:.8rem;padding:8px 14px;border-radius:9px;
+    background:var(--card);border:1px solid var(--line);color:#cdd6e8}
+  .code-card{background:#0b1322;border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    box-shadow:0 20px 50px rgba(0,0,0,.4)}
+  .code-bar{display:flex;gap:7px;padding:13px 16px;border-bottom:1px solid var(--line);align-items:center}
+  .code-bar i{width:11px;height:11px;border-radius:50%;display:block}
+  .code-bar .f{margin-left:12px;font-family:var(--mono);font-size:.76rem;color:var(--muted)}
+  pre{padding:20px;overflow-x:auto;font-family:var(--mono);font-size:.8rem;line-height:1.7;color:#cdd6e8}
+  pre .c{color:#6b7a96}.pre .k{color:var(--accent)}
+  pre .s{color:#7fd1a8}pre .a{color:var(--accent)}
+
+  /* ---------- footer ---------- */
+  footer{padding:72px 0 48px;border-top:1px solid var(--line);margin-top:40px;text-align:center}
+  .foot-cta h2{margin-bottom:18px}
+  .foot-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:28px 0}
+  .foot-meta{color:var(--muted);font-family:var(--mono);font-size:.76rem;margin-top:30px;line-height:1.9}
+
+  /* reveal animation */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+</style>
+</head>
+<body>
+
+<!-- ===================== NAV ===================== -->
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><span class="glyph">🏛️</span> GateGovernance<span style="color:var(--accent)">App</span></a>
+    <div class="nav-links">
+      <a href="#pain">Il problema</a>
+      <a href="#board">La board</a>
+      <a href="#how">Come funziona</a>
+      <a href="#proof">La prova</a>
+    </div>
+    <a class="btn btn-primary" href="https://github.com/rguazzato-rgb/GateGovernanceApp" target="_blank" rel="noopener">Codice ↗</a>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<header id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker reveal">Stage-Gate AI Governance Board · CREO 2026 × GEWISS</span>
+      <h1 class="reveal d1">Nessun gate arriva<br>al comitato con<br><span class="em">sorprese.</span></h1>
+      <p class="lede reveal d2">Una board AI multi-agente che legge i deliverable di un decision gate, riconcilia i numeri tra i documenti e traduce ogni incoerenza in <b style="color:var(--text)">impatto su NPV e time-to-market</b> — prima che il PM entri in riunione.</p>
+      <div class="hero-cta reveal d3">
+        <a class="btn btn-primary" href="https://github.com/rguazzato-rgb/GateGovernanceApp" target="_blank" rel="noopener">▶ Avvia la demo</a>
+        <a class="btn btn-ghost" href="#proof">Vedi il caso reale</a>
+      </div>
+      <div class="hero-meta reveal d4">
+        <span><b>6+1</b> agenti · board RACI</span>
+        <span><b>G0 → G1 → G2</b> decision gate</span>
+        <span><b>NPV · IRR · Payback</b> in tempo reale</span>
+      </div>
+    </div>
+
+    <!-- live decision card mockup -->
+    <div class="decision-card reveal d2">
+      <div class="dc-head">
+        <div>
+          <div class="dc-title">GATE G1 · FEASIBILITY</div>
+          <div class="dc-project">New Energy Metering</div>
+        </div>
+        <span class="signal" style="background:rgba(214,69,93,.15);color:var(--nogo);border:1px solid rgba(214,69,93,.5)">
+          <span class="dot" style="background:var(--nogo)"></span>NO GO
+        </span>
+      </div>
+      <div class="gauge"><span class="n">56</span><span class="d">/100</span></div>
+      <div class="meter"><i></i></div>
+      <div class="agent-rows">
+        <div class="ar"><span class="em">📥</span><span class="nm">Ingestion &amp; Alignment</span><span class="sc" style="color:var(--nogo)">50</span></div>
+        <div class="ar"><span class="em">🧪</span><span class="nm">Laboratory &amp; Certifications</span><span class="sc" style="color:var(--nogo)">36</span></div>
+        <div class="ar"><span class="em">💰</span><span class="nm">Finance</span><span class="sc" style="color:var(--nogo)">52</span></div>
+        <div class="ar"><span class="em">🎯</span><span class="nm">Product Manager</span><span class="sc" style="color:var(--action)">60</span></div>
+        <div class="ar"><span class="em">🔬</span><span class="nm">R&amp;D</span><span class="sc" style="color:var(--action)">62</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- ===================== PAIN ===================== -->
+<section id="pain">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Il problema del Project Manager</span>
+      <h2>Quattro modi in cui un gate fa perdere mesi e margine.</h2>
+      <p>Tra un dossier e l'altro si nascondono i ritardi e le perdite di NPV più costose. Oggi emergono in comitato — troppo tardi per correggerle senza rework.</p>
+    </div>
+    <div class="pain-grid">
+      <div class="pain reveal d1">
+        <div class="idx">PAIN 01</div>
+        <h3>🧪 Ritardi su certificazioni &amp; laboratorio</h3>
+        <p>Iter normativi long-lead (MID, EMC, RED) non pianificati finiscono sul percorso critico: slot di laboratorio prenotati sotto pressione e lancio che slitta.</p>
+        <div class="cost">→ impatto tipico: +4–6 mesi sul time-to-market</div>
+      </div>
+      <div class="pain reveal d2">
+        <div class="idx">PAIN 02</div>
+        <h3>💰 Incoerenze finanziarie &amp; business-case mismatch</h3>
+        <p>Volumi, prezzi e budget divergono tra Product Manager, R&amp;D e Finance: l'NPV poggia su numeri che nessuno ha concordato.</p>
+        <div class="cost">→ il Business Case non regge alla prima domanda del comitato</div>
+      </div>
+      <div class="pain reveal d3">
+        <div class="idx">PAIN 03</div>
+        <h3>🔄 Rework &amp; loop decisionali</h3>
+        <p>Deliverable insufficienti fanno rimbalzare il progetto al gate precedente: recycle time, OPEX di sviluppo prolungati e team bloccato.</p>
+        <div class="cost">→ ogni recycle costa settimane e budget extra</div>
+      </div>
+      <div class="pain reveal d4">
+        <div class="idx">PAIN 04</div>
+        <h3>📑 Eterogeneità documentale</h3>
+        <p>Excel di calcolo, PDF di benchmark, Word di requisiti — inviati in tempi diversi. Verificarne coerenza e completezza a mano è lento e fallibile.</p>
+        <div class="cost">→ il controllo cross-documento è impossibile manualmente</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BOARD ===================== -->
+<section id="board">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">La soluzione · workflow multi-agente</span>
+      <h2>Un comitato di gate, modellato come una squadra di agenti.</h2>
+      <p>Sei stakeholder GEWISS mappati 1:1 sulla matrice RACI ufficiale, più un orchestratore che fa ingestion e riconcilia i dati. Ognuno emette un verdetto strutturato: punteggio 0–100, colore, gap e azioni.</p>
+    </div>
+    <div class="board-grid">
+      <div class="agent lead reveal">
+        <span class="em">📥</span>
+        <div>
+          <div class="role">Document Ingestion &amp; Alignment <span style="color:var(--accent);font-family:var(--mono);font-size:.7rem">· ORCHESTRATORE</span></div>
+          <div class="desc">Importa file eterogenei (Excel, PDF, Word, Markdown), estrae metadati e tabelle, verifica la struttura formale del gate e <b style="color:var(--text)">riconcilia i dati numerici tra documenti diversi</b> — il motore di coerenza cross-documentale.</div>
+        </div>
+      </div>
+      <div class="agent reveal d1"><span class="sig signal" style="padding:3px 9px;background:rgba(224,146,47,.15);color:var(--action)"><span class="dot" style="background:var(--action)"></span></span><span class="em">📋</span><div class="role">Project Manager</div><div class="raci">RACI · Project Manager</div><div class="desc">Gantt, milestone, WBS, rischi e budget di progetto.</div></div>
+      <div class="agent reveal d2"><span class="sig signal" style="padding:3px 9px;background:rgba(224,146,47,.15);color:var(--action)"><span class="dot" style="background:var(--action)"></span></span><span class="em">🎯</span><div class="role">Product Manager</div><div class="raci">RACI · Product Manager</div><div class="desc">Strategia, benchmark, market share, volumi e margine target.</div></div>
+      <div class="agent reveal d3"><span class="sig signal" style="padding:3px 9px;background:rgba(224,146,47,.15);color:var(--action)"><span class="dot" style="background:var(--action)"></span></span><span class="em">🔬</span><div class="role">R&amp;D</div><div class="raci">RACI · R&amp;D</div><div class="desc">Fattibilità, architettura, maturità POC e costo BOM vs target.</div></div>
+      <div class="agent reveal d4"><span class="sig signal" style="padding:3px 9px;background:rgba(214,69,93,.15);color:var(--nogo)"><span class="dot" style="background:var(--nogo)"></span></span><span class="em">💰</span><div class="role">Finance</div><div class="raci">RACI · Controllo di Gestione</div><div class="desc">Business Case: flussi di cassa, NPV, IRR, payback e target finanziari.</div></div>
+      <div class="agent reveal d1"><span class="sig signal" style="padding:3px 9px;background:rgba(214,69,93,.15);color:var(--nogo)"><span class="dot" style="background:var(--nogo)"></span></span><span class="em">🧪</span><div class="role">Laboratory &amp; Certifications</div><div class="raci">RACI · Laboratory</div><div class="desc">Standard IEC/EN, piani di test e iter di certificazione long-lead.</div></div>
+      <div class="agent reveal d2"><span class="sig signal" style="padding:3px 9px;background:rgba(214,69,93,.15);color:var(--nogo)"><span class="dot" style="background:var(--nogo)"></span></span><span class="em">✅</span><div class="role">Quality &amp; Compliance</div><div class="raci">RACI · Quality</div><div class="desc">Marcatura CE, RoHS/REACH, risk management e AQL.</div></div>
+      <div class="agent reveal d3" style="display:grid;place-content:center;text-align:center;background:transparent;border-style:dashed">
+        <div style="font-family:var(--mono);font-size:.8rem;color:var(--muted);line-height:1.7">
+          <div style="font-size:1.6rem;margin-bottom:6px">⚖️</div>verdetto<br><b style="color:var(--accent)">GO / ACTION / NO GO</b><br>per ogni agente
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HOW ===================== -->
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Come funziona</span>
+      <h2>Dai documenti grezzi alla decisione, in cinque passi.</h2>
+    </div>
+
+    <div class="pipe reveal">
+      <div class="pstep"><div class="pn">01</div><div class="pt">Ingestion</div><div class="pd">Excel · PDF · Word · Markdown</div></div>
+      <div class="pstep"><div class="pn">02</div><div class="pt">Coerenza</div><div class="pd">riconciliazione cross-doc</div></div>
+      <div class="pstep"><div class="pn">03</div><div class="pt">Board</div><div class="pd">6+1 verdetti RACI</div></div>
+      <div class="pstep"><div class="pn">04</div><div class="pt">Impatto</div><div class="pd">NPV · ritardo · payback</div></div>
+      <div class="pstep"><div class="pn">05</div><div class="pt">What-If</div><div class="pd">simula &amp; decidi</div></div>
+    </div>
+
+    <div class="feat">
+      <div class="fcard reveal d1">
+        <div class="ic">🔗</div>
+        <h3>Motore di coerenza cross-documento</h3>
+        <p>Confronta i campi chiave estratti da più deliverable e segnala ogni divergenza oltre tolleranza — il pain point più subdolo, risolto automaticamente.</p>
+        <ul>
+          <li>Data di lancio: Business Case vs Project Plan</li>
+          <li>Budget di sviluppo tra documenti</li>
+          <li>Volumi a regime: Product Manager vs Finance</li>
+          <li>Costo BOM (roll-up) vs costo target</li>
+        </ul>
+      </div>
+      <div class="fcard reveal d2">
+        <div class="ic">💸</div>
+        <h3>Motore di impatto economico</h3>
+        <p>Ogni gap diventa un numero: ritardo sulla critical path, OPEX extra, slittamento dei ricavi e perdita di margine — propagati su un modello finanziario dinamico.</p>
+        <ul>
+          <li>Variazione di NPV, IRR e Payback Period</li>
+          <li>Waterfall: quale gap ha eroso quanto NPV</li>
+          <li>Tornado di sensibilità sulle leve chiave</li>
+          <li>Cash flow cumulato: baseline vs scenario</li>
+        </ul>
+      </div>
+      <div class="fcard reveal d3">
+        <div class="ic">🎛️</div>
+        <h3>What-If Simulator interattivo</h3>
+        <p>Il PM muove le leve e l'impatto si ricalcola in tempo reale: «e se la BOM sale del 10%?», «se il lancio slitta di 3 mesi?», «se i volumi scendono?».</p>
+        <ul>
+          <li>Slider su ritardo, BOM, volumi, prezzo, OPEX, WACC</li>
+          <li>Curve Plotly aggiornate dal vivo</li>
+          <li>Parti dai gap reali o da uno scenario pulito</li>
+        </ul>
+      </div>
+      <div class="fcard reveal d4">
+        <div class="ic">📋</div>
+        <h3>Standard, replicabile, robusto</h3>
+        <p>I gate G0/G1/G2 — deliverable, RACI, criteri di qualità — vivono in un template JSON. La logica è deterministica e offline, con modalità Live opzionale su Claude.</p>
+        <ul>
+          <li>Template di gate riusabile su ogni progetto</li>
+          <li>Report PM esportabile in Markdown</li>
+          <li>Demo robusta + ingestion dal vivo</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROOF ===================== -->
+<section id="proof">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">La prova · New Energy Metering</span>
+      <h2>Lo stesso gate, due versioni del dossier.</h2>
+      <p>La governance trasforma un gate da bocciare in un gate approvabile — e quantifica esattamente quanto valore mette in salvo.</p>
+    </div>
+
+    <div class="proof reveal">
+      <div class="ba">
+        <div class="ba-card v1">
+          <div class="ba-tag" style="color:var(--nogo)">● BOZZA V1 — CON INCOERENZE</div>
+          <div class="ba-verdict">🔴 NO GO · 56/100</div>
+          <div class="ba-npv" style="color:var(--nogo)">−380k €</div>
+          <div class="ba-sub">NPV scenario (da +595k baseline)</div>
+          <div class="ba-list">
+            <span>Certificazione MID non pianificata</span>
+            <span>4 incoerenze cross-documento</span>
+            <span>BOM 25,5 € sopra il target di 23 €</span>
+            <span>+6 mesi · payback non recuperato</span>
+          </div>
+        </div>
+
+        <div class="ba-arrow">
+          <div class="swing">−975k €</div>
+          <div class="lbl">NPV in gioco</div>
+          <div class="a">→</div>
+          <div class="lbl">governance applicata</div>
+        </div>
+
+        <div class="ba-card v2">
+          <div class="ba-tag" style="color:var(--go)">● VERSIONE V2 — CORRETTA</div>
+          <div class="ba-verdict">🟢 GO · 90/100</div>
+          <div class="ba-npv" style="color:var(--go)">+595k €</div>
+          <div class="ba-sub">NPV intatto · 0 mesi di ritardo</div>
+          <div class="ba-list">
+            <span>Iter MID a piano come long-lead</span>
+            <span>Numeri riconciliati su un unico set</span>
+            <span>BOM riportata al costo target</span>
+            <span>Business Case con NPV / IRR / sensitività</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat reveal d1"><div class="v" style="color:var(--nogo)">−164%</div><div class="l">crollo dell'NPV nello scenario v1</div></div>
+      <div class="stat reveal d2"><div class="v">6 mesi</div><div class="l">slittamento evitato del lancio</div></div>
+      <div class="stat reveal d3"><div class="v">4</div><div class="l">incoerenze cross-doc intercettate</div></div>
+      <div class="stat reveal d4"><div class="v" style="color:var(--go)">+34</div><div class="l">punti di gate-readiness recuperati</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TECH ===================== -->
+<section id="tech">
+  <div class="wrap tech">
+    <div class="reveal">
+      <span class="kicker">Sotto il cofano</span>
+      <h2>Logica di workflow, non complessità superflua.</h2>
+      <p style="color:var(--muted);margin-bottom:18px">Una dashboard Streamlit con grafici interattivi Plotly e un core Python modulare: parser multiformato, board di agenti, motore di simulazione finanziaria e generatore di report. Pensata per essere adottata e replicata da GEWISS.</p>
+      <div class="stack">
+        <span class="chip">Python 3.11+</span>
+        <span class="chip">Streamlit</span>
+        <span class="chip">Plotly</span>
+        <span class="chip">pandas · numpy</span>
+        <span class="chip">openpyxl · python-docx · pypdf</span>
+        <span class="chip">Claude (Live opt.)</span>
+      </div>
+    </div>
+    <div class="code-card reveal d2">
+      <div class="code-bar"><i style="background:var(--nogo)"></i><i style="background:var(--action)"></i><i style="background:var(--go)"></i><span class="f">GateGovernanceApp/core/</span></div>
+<pre><span class="c"># board multi-agente + motore di coerenza</span>
+<span class="a">parser.py</span>     <span class="c"># ingestion multiformato</span>
+<span class="a">agents.py</span>     <span class="c"># 6+1 agenti · verdetti RACI</span>
+<span class="a">simulator.py</span>  <span class="c"># NPV · ritardo · sensitività</span>
+<span class="a">report.py</span>     <span class="c"># report PM in Markdown</span>
+
+$ streamlit run app.py
+<span class="s">→ Gate G1 · New Energy Metering</span>
+<span class="s">→ verdetto: NO GO (56/100)</span>
+<span class="s">→ NPV a rischio: −975.260 €</span></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap foot-cta">
+    <span class="kicker reveal" style="justify-content:center">Pronto al comitato</span>
+    <h2 class="reveal d1">Trasforma i decision gate in decisioni difendibili.</h2>
+    <div class="foot-links reveal d2">
+      <a class="btn btn-primary" href="https://github.com/rguazzato-rgb/GateGovernanceApp" target="_blank" rel="noopener">▶ Codice &amp; demo su GitHub</a>
+      <a class="btn btn-ghost" href="#top">Torna su</a>
+    </div>
+    <div class="foot-meta">
+      GateGovernanceApp · Stage-Gate AI Governance Board<br>
+      Hackathon CREO 2026 × GEWISS · AI for Lifecycle Gate Governance
+    </div>
+  </div>
+</footer>
+
+<script>
+  // staggered reveal on scroll
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.14, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // hero reveals immediately
+  window.addEventListener('load',()=>{
+    document.querySelectorAll('header .reveal').forEach(el=>el.classList.add('in'));
+  });
+
+  // count-up on the hero gauge when it loads
+  const gaugeN = document.querySelector('.decision-card .gauge .n');
+  if(gaugeN){
+    let v=0; const target=56;
+    const tick=()=>{ v+=2; if(v>=target){gaugeN.textContent=target;return;} gaugeN.textContent=v; requestAnimationFrame(tick); };
+    setTimeout(tick,500);
+  }
+</script>
+</body>
+</html>

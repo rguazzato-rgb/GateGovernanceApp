@@ -1,0 +1,404 @@
+{
+  "schema": "gategov.analysis/1.0",
+  "project": "Chorus Sense",
+  "project_key": "chorus_sense",
+  "gate_id": "G1",
+  "gate_name": "Feasibility — Requisiti & Fattibilita",
+  "version": "v2",
+  "version_label": "Versione v2 (corretta)",
+  "model": "demo (pre-calcolato, deterministico)",
+  "executive_summary": "Il gate G1 di Chorus Sense e' PRONTO: dossier normativo redatto e laboratorio prenotato, data di lancio e budget riconciliati, mercato dimensionato. Il Business Case e' completo di NPV/IRR/sensitivita e l'NPV resta intatto a ~+336k €.",
+  "criteria_scores": [
+    {
+      "id": "completeness",
+      "label": "Completezza",
+      "score": 90,
+      "rationale": "Tutti i deliverable completi, incluso il dossier normativo."
+    },
+    {
+      "id": "consistency",
+      "label": "Coerenza",
+      "score": 92,
+      "rationale": "Data di lancio e budget riconciliati; volumi dimensionati."
+    },
+    {
+      "id": "evidence",
+      "label": "Dati & Evidenze",
+      "score": 86,
+      "rationale": "Mercato dimensionato e Business Case con NPV/IRR/sensitivita."
+    },
+    {
+      "id": "risk",
+      "label": "Rischi & Compliance",
+      "score": 85,
+      "rationale": "Rischi normativi integrati con owner e mitigazione."
+    },
+    {
+      "id": "clarity",
+      "label": "Chiarezza",
+      "score": 86,
+      "rationale": "Documenti chiari e ben strutturati."
+    },
+    {
+      "id": "decision_readiness",
+      "label": "Pronto per la Decisione",
+      "score": 90,
+      "rationale": "Raccomandazione GO con risorse e KPI definiti."
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "business_req_rev1",
+      "name": "Business Requirements Rev 1",
+      "owner": "pdm",
+      "present": true,
+      "score": 94,
+      "strengths": [
+        "Prezzo (62 €), costo (31 €) e margine (31 €) coerenti"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "product_req_rev1",
+      "name": "Product Requirements (HL) Rev 1",
+      "owner": "pdm",
+      "present": true,
+      "score": 94,
+      "strengths": [
+        "Categorie tecniche/funzionali sviluppate"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "poc_bom",
+      "name": "POC architecture & BOM",
+      "owner": "rnd",
+      "present": true,
+      "score": 94,
+      "strengths": [
+        "Architettura dettagliata",
+        "BOM a target (31 €)",
+        "Make-or-buy esplicito"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "benchmark_g1",
+      "name": "Benchmark & Market",
+      "owner": "pdm",
+      "present": true,
+      "score": 64,
+      "strengths": [
+        "Trend corretto (qualita' aria indoor)"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "risk_mitigation_g1",
+      "name": "Risk and Mitigation Plan",
+      "owner": "pm",
+      "present": true,
+      "score": 79,
+      "strengths": [
+        "Rischi tecnici e di mercato con mitigazione"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "detailed_plan_g1_g2",
+      "name": "Detailed Plan G1->G2",
+      "owner": "pm",
+      "present": true,
+      "score": 90,
+      "strengths": [
+        "Milestone e team definiti"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "budget_g1_g2",
+      "name": "Project Budget G1->G2",
+      "owner": "pm",
+      "present": true,
+      "score": 92,
+      "strengths": [
+        "Capex/Opex indicati"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "business_case_targets_g1",
+      "name": "Business Case based on Targets",
+      "owner": "pdm",
+      "present": true,
+      "score": 90,
+      "strengths": [
+        "Ricavi, ASP e margine espliciti",
+        "Break-even quantificato"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "business_case_estimation_g1",
+      "name": "Business Case based on Estimation",
+      "owner": "pdm",
+      "present": true,
+      "score": 84,
+      "strengths": [
+        "Margine di contribuzione presente"
+      ],
+      "gaps": []
+    }
+  ],
+  "coherence_checks": [
+    {
+      "id": "launch_date",
+      "label": "Data di lancio commerciale",
+      "severity": "critical",
+      "status": "ok",
+      "documents": [
+        "Business Case (Estimation)",
+        "Detailed Plan G1->G2"
+      ],
+      "values": {
+        "Business Case (Estimation)": "Q3 2027",
+        "Detailed Plan G1->G2": "Q3 2027"
+      },
+      "impact": ""
+    },
+    {
+      "id": "dev_budget",
+      "label": "Budget di sviluppo",
+      "severity": "major",
+      "status": "ok",
+      "documents": [
+        "Business Case (Estimation)",
+        "Project Budget G1->G2"
+      ],
+      "values": {
+        "Business Case (Estimation)": "510.000 €",
+        "Project Budget G1->G2": "510.000 €"
+      },
+      "impact": ""
+    },
+    {
+      "id": "regime_volume",
+      "label": "Volumi a regime (u/anno)",
+      "severity": "major",
+      "status": "ok",
+      "documents": [
+        "Business Requirements Rev1",
+        "Business Case (Estimation)"
+      ],
+      "values": {
+        "Business Requirements Rev1": "18.000",
+        "Business Case (Estimation)": "18.000"
+      },
+      "impact": ""
+    },
+    {
+      "id": "bom_vs_target",
+      "label": "Costo BOM vs target",
+      "severity": "major",
+      "status": "ok",
+      "documents": [
+        "POC architecture & BOM",
+        "Business Requirements Rev1"
+      ],
+      "values": {
+        "POC architecture & BOM": "31,0 € (roll-up)",
+        "Business Requirements Rev1": "31,0 € (target)"
+      },
+      "impact": ""
+    }
+  ],
+  "governance_board": [
+    {
+      "id": "ingestion",
+      "role": "Document Ingestion & Alignment",
+      "role_it": "Gestore Documenti & Allineamento",
+      "emoji": "📥",
+      "focus": "Importa file eterogenei (Excel, PDF, Word, Markdown), estrae metadati (data, autore, versione, codice prodotto) e tabelle, verifica la struttura formale per gate e riconcilia i dati numerici tra documenti diversi (coerenza cross-documentale).",
+      "raci_col": null,
+      "owns": [
+        "Ingestion multiformato",
+        "Coerenza cross-documento"
+      ],
+      "score": 95,
+      "verdict": "ready",
+      "summary": "Ingestion & Alignment: pacchetto completo e dati riconciliati tra i documenti.",
+      "strengths": [
+        "0 incoerenze cross-documento"
+      ],
+      "gaps": [],
+      "actions": []
+    },
+    {
+      "id": "pm",
+      "role": "Project Manager",
+      "role_it": "Project Manager",
+      "emoji": "📋",
+      "focus": "Coerenza di tempistiche (Gantt), milestone e WBS; valutazione rischi di progetto e mitigazioni; budget di progetto e baseline.",
+      "raci_col": "Project Manager",
+      "owns": [
+        "Risk and Mitigation Plan",
+        "Detailed Plan",
+        "Project Budget"
+      ],
+      "score": 88,
+      "verdict": "ready",
+      "summary": "Project Manager: piano coerente, date e budget allineati, rischi con owner e scoring.",
+      "strengths": [
+        "Date e budget riconciliati",
+        "Rischi con owner e scoring"
+      ],
+      "gaps": [],
+      "actions": []
+    },
+    {
+      "id": "pdm",
+      "role": "Product Manager",
+      "role_it": "Product Manager",
+      "emoji": "🎯",
+      "focus": "Allineamento strategico, benchmark competitor, market share, definizione della gamma e dei requisiti business (volumi, prezzo, costo, margine target).",
+      "raci_col": "Product Manager",
+      "owns": [
+        "Business Requirements",
+        "Benchmark & Market",
+        "Business Case"
+      ],
+      "score": 87,
+      "verdict": "ready",
+      "summary": "Product Manager: mercato dimensionato (TAM/SAM/SOM) e volumi ancorati a una quota difendibile.",
+      "strengths": [
+        "TAM/SAM/SOM con fonti",
+        "Mappa competitiva e pricing"
+      ],
+      "gaps": [],
+      "actions": []
+    },
+    {
+      "id": "rnd",
+      "role": "R&D",
+      "role_it": "R&D",
+      "emoji": "🔬",
+      "focus": "Fattibilita tecnica, architettura di prodotto, maturita del POC e costo della BOM (Bill of Materials) rispetto al costo target.",
+      "raci_col": "R&D",
+      "owns": [
+        "POC architecture & BOM"
+      ],
+      "score": 88,
+      "verdict": "ready",
+      "summary": "R&D: fattibilita' confermata e budget energetico consolidato.",
+      "strengths": [
+        "BOM a target",
+        "Budget energetico validato"
+      ],
+      "gaps": [],
+      "actions": []
+    },
+    {
+      "id": "finance",
+      "role": "Finance (Controllo di Gestione)",
+      "role_it": "Finance",
+      "emoji": "💰",
+      "focus": "Solidita del Business Case: flussi di cassa, NPV, IRR, Payback Period; conformita ai target finanziari GEWISS; prezzi di trasferimento e margini.",
+      "raci_col": "Finance",
+      "owns": [
+        "Business Case",
+        "Project Budget"
+      ],
+      "score": 90,
+      "verdict": "ready",
+      "summary": "Finance: Business Case completo (NPV/IRR/payback/sensitivita) su input riconciliati.",
+      "strengths": [
+        "NPV +336k €, payback ~3,0 anni",
+        "Sensitivita su prezzo/volumi"
+      ],
+      "gaps": [],
+      "actions": []
+    },
+    {
+      "id": "lab",
+      "role": "Laboratory & Certifications",
+      "role_it": "Laboratorio & Certificazioni",
+      "emoji": "🧪",
+      "focus": "Standard applicabili (IEC/EN), pianificazione dei test di laboratorio e iter di certificazione esterna long-lead (es. MID per i contatori, EMC, RED, LVD).",
+      "raci_col": "Laboratory",
+      "owns": [
+        "Standard & certificazioni"
+      ],
+      "score": 86,
+      "verdict": "ready",
+      "summary": "Laboratory & Certifications: dossier normativo redatto e laboratorio prenotato.",
+      "strengths": [
+        "Piano test definito",
+        "Slot laboratorio prenotati"
+      ],
+      "gaps": [],
+      "actions": []
+    },
+    {
+      "id": "quality",
+      "role": "Quality & Compliance",
+      "role_it": "Quality & Compliance",
+      "emoji": "✅",
+      "focus": "Conformita normativa (marcatura CE, RoHS/REACH), risk management e Acceptable Quality Levels (AQL).",
+      "raci_col": "Quality",
+      "owns": [
+        "Risk & Compliance"
+      ],
+      "score": 87,
+      "verdict": "ready",
+      "summary": "Quality & Compliance: rischi normativi mappati e copertura CE/RoHS/REACH completa.",
+      "strengths": [
+        "Rischi normativi nel Risk Plan",
+        "Metriche AQL definite"
+      ],
+      "gaps": [],
+      "actions": []
+    }
+  ],
+  "top_actions": [
+    "Mantenere il dossier normativo aggiornato verso il G2.",
+    "Consolidare i KPI post-lancio."
+  ],
+  "simulation": {
+    "baseline": {
+      "currency": "EUR",
+      "project": "Chorus Sense",
+      "wacc": 0.1,
+      "horizon_years": 5,
+      "investment": 510000,
+      "asp_net": 62.0,
+      "unit_cost": 31.0,
+      "unit_margin": 31.0,
+      "annual_volumes": [
+        6000,
+        12000,
+        18000,
+        18000,
+        18000
+      ],
+      "fixed_opex_annual": 205000,
+      "team_fte": 5.5,
+      "fte_monthly_cost": 5000,
+      "launch_label": "Q4 2027"
+    },
+    "gaps": [],
+    "coherence_flags": [],
+    "headline": "I gap rilevati generano uno slittamento stimato di 0 mesi: l'NPV scende da +336k a +336k EUR (+0k, +0%) e il payback passa da ~3.0 a ~3.0 anni.",
+    "computed": {
+      "baseline_npv": 336247,
+      "scenario_npv": 336247,
+      "npv_delta": 0,
+      "npv_delta_pct": 0.0,
+      "delay_months": 0,
+      "payback_baseline": 3.03,
+      "payback_scenario": 3.03,
+      "below_breakeven": false
+    }
+  },
+  "overall_score": 89,
+  "status": "ready"
+}

@@ -1,0 +1,543 @@
+{
+  "schema": "gategov.analysis/1.0",
+  "project": "New Energy Metering",
+  "project_key": "new_energy_metering",
+  "gate_id": "G1",
+  "gate_name": "Feasibility — Requisiti & Fattibilita",
+  "version": "v1",
+  "version_label": "Bozza v1 (con incoerenze)",
+  "model": "demo (pre-calcolato, deterministico)",
+  "executive_summary": "Il gate G1 (Feasibility) di New Energy Metering NON e' portabile al comitato. L'iter di certificazione MID — obbligatorio per un contatore — non e' pianificato ne sul percorso critico, e quattro dati chiave non riconciliano tra i documenti (data di lancio, budget, volumi, costo BOM). Il caso economico ne risente in modo severo: i gap valgono uno slittamento di ~6 mesi e portano l'NPV in territorio negativo. Fattibilita' tecnica e posizionamento di mercato sono solidi, ma vanno chiusi i blocchi normativi e di coerenza.",
+  "criteria_scores": [
+    {
+      "id": "completeness",
+      "label": "Completezza",
+      "score": 66,
+      "rationale": "11/11 deliverable presenti ma categoria normativa dei Product Requirements vuota e Business Case privo di NPV/IRR/sensitivita."
+    },
+    {
+      "id": "consistency",
+      "label": "Coerenza",
+      "score": 40,
+      "rationale": "4 incoerenze cross-documento: data di lancio, budget di sviluppo, volumi a regime e costo BOM vs target."
+    },
+    {
+      "id": "evidence",
+      "label": "Dati & Evidenze",
+      "score": 58,
+      "rationale": "POC e BOM portano numeri, ma il Business Case non calcola NPV/IRR e i volumi non sono concordati con Finance."
+    },
+    {
+      "id": "risk",
+      "label": "Rischi & Compliance",
+      "score": 46,
+      "rationale": "Rischi tecnici e di mercato presenti, ma assenti i rischi normativi/compliance (MID, EMC, RoHS/REACH), critici per un contatore."
+    },
+    {
+      "id": "clarity",
+      "label": "Chiarezza",
+      "score": 80,
+      "rationale": "Documenti ben strutturati e leggibili."
+    },
+    {
+      "id": "decision_readiness",
+      "label": "Pronto per la Decisione",
+      "score": 60,
+      "rationale": "Raccomandazione presente ma senza NPV/sensitivita e con iter di certificazione non pianificato."
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "business_req_rev1",
+      "name": "Business Requirements Rev 1",
+      "owner": "pdm",
+      "present": true,
+      "score": 56,
+      "strengths": [
+        "Volumi, prezzo (36 €), costo target (23 €) e margine (13 €) tutti presenti"
+      ],
+      "gaps": [
+        "Volume a regime (72k) non coerente col Business Case Finance (66k)",
+        "Margine target costruito sul costo 23 € mentre la BOM del POC e' a 25,5 €"
+      ]
+    },
+    {
+      "id": "product_req_rev1",
+      "name": "Product Requirements (HL) Rev 1",
+      "owner": "pdm",
+      "present": true,
+      "score": 50,
+      "strengths": [
+        "Categoria tecnica e funzionale ben sviluppate"
+      ],
+      "gaps": [
+        "Categoria NORMATIVA vuota: nessun riferimento a MID (2014/32/UE), EN 50470, EMC",
+        "Packaging e ambientale appena accennati"
+      ]
+    },
+    {
+      "id": "poc_bom",
+      "name": "POC architecture & BOM",
+      "owner": "rnd",
+      "present": true,
+      "score": 64,
+      "strengths": [
+        "Architettura a blocchi chiara",
+        "BOM con parte, quantita e costo unitario"
+      ],
+      "gaps": [
+        "Roll-up 25,5 € sopra il costo target di 23 € (non confrontato esplicitamente)",
+        "Metering IC single-source non flaggato come rischio fornitura"
+      ]
+    },
+    {
+      "id": "competitor_list_g1",
+      "name": "Competitor Product List",
+      "owner": "pdm",
+      "present": true,
+      "score": 74,
+      "strengths": [
+        "Modelli reali e datati (as of 2026)"
+      ],
+      "gaps": [
+        "Manca un entrante 2026 sul DIN MID"
+      ]
+    },
+    {
+      "id": "benchmark_g1",
+      "name": "Benchmark Report Rev 0",
+      "owner": "pdm",
+      "present": true,
+      "score": 72,
+      "strengths": [
+        "Matrice con prodotto GEWISS come colonna",
+        "Conclusione di posizionamento esplicita"
+      ],
+      "gaps": [
+        "Specifiche GEWISS non ancora validate dal POC su accuratezza metrologica"
+      ]
+    },
+    {
+      "id": "market_share_g1",
+      "name": "Market Share",
+      "owner": "pdm",
+      "present": true,
+      "score": 70,
+      "strengths": [
+        "Dimensione e quota target con fonte"
+      ],
+      "gaps": [
+        "Quota target leggermente ottimistica vs volumi"
+      ]
+    },
+    {
+      "id": "risk_mitigation_g1",
+      "name": "Risk and Mitigation Plan",
+      "owner": "pm",
+      "present": true,
+      "score": 54,
+      "strengths": [
+        "Rischi tecnici e di mercato mappati con mitigazione"
+      ],
+      "gaps": [
+        "Assenti i rischi normativi/compliance (MID, EMC): bloccante per un contatore",
+        "Alcune mitigazioni senza owner/data"
+      ]
+    },
+    {
+      "id": "detailed_plan_g1_g2",
+      "name": "Detailed Plan G1->G2 + Overall G2->G6",
+      "owner": "pm",
+      "present": true,
+      "score": 58,
+      "strengths": [
+        "Fasi G1->G2 granulari con milestone"
+      ],
+      "gaps": [
+        "L'Overall Plan G2->G6 non flagga la certificazione MID come long-lead",
+        "Data di lancio (Q3) in conflitto col Business Case (Q1)"
+      ]
+    },
+    {
+      "id": "budget_g1_g2",
+      "name": "Project Budget G1->G2 + Overall",
+      "owner": "pm",
+      "present": true,
+      "score": 62,
+      "strengths": [
+        "Capex/Opex separati e fasati"
+      ],
+      "gaps": [
+        "Budget sviluppo (740k) non allineato col Business Case (700k)",
+        "Costo certificazione MID non dimensionato"
+      ]
+    },
+    {
+      "id": "business_case_targets_g1",
+      "name": "Business Case based on Targets",
+      "owner": "pdm",
+      "present": true,
+      "score": 64,
+      "strengths": [
+        "Costruito sui target Rev1",
+        "Ricavi e margine espliciti"
+      ],
+      "gaps": [
+        "Usa il margine target (13 €) ignorando lo scostamento BOM"
+      ]
+    },
+    {
+      "id": "business_case_estimation_g1",
+      "name": "Business Case based on Estimation",
+      "owner": "pdm",
+      "present": true,
+      "score": 50,
+      "strengths": [
+        "Tenta lo scenario su evidenze (costo POC)"
+      ],
+      "gaps": [
+        "Manca NPV/IRR e analisi di sensitivita (dichiarata 'in corso')",
+        "Volumi (66k) e data lancio (Q1) divergono dagli altri documenti",
+        "Gap target vs stima non quantificato"
+      ]
+    }
+  ],
+  "coherence_checks": [
+    {
+      "id": "launch_date",
+      "label": "Data di lancio commerciale",
+      "severity": "critical",
+      "status": "fail",
+      "documents": [
+        "Business Case (Estimation)",
+        "Detailed Plan G1->G2"
+      ],
+      "values": {
+        "Business Case (Estimation)": "Q1 2027",
+        "Detailed Plan G1->G2": "Q3 2027"
+      },
+      "impact": "Due trimestri di scostamento: impattano ricavi anno 1 e break-even. La governance allinea al caso conservativo (Q3)."
+    },
+    {
+      "id": "dev_budget",
+      "label": "Budget di sviluppo",
+      "severity": "major",
+      "status": "fail",
+      "documents": [
+        "Business Case (Estimation)",
+        "Project Budget G1->G2"
+      ],
+      "values": {
+        "Business Case (Estimation)": "700.000 €",
+        "Project Budget G1->G2": "740.000 €"
+      },
+      "impact": "40k € di differenza non riconciliata: altera il calcolo del ritorno e richiede contingenza."
+    },
+    {
+      "id": "regime_volume",
+      "label": "Volumi a regime (u/anno)",
+      "severity": "major",
+      "status": "fail",
+      "documents": [
+        "Business Requirements Rev1",
+        "Business Case (Estimation)"
+      ],
+      "values": {
+        "Business Requirements Rev1": "72.000",
+        "Business Case (Estimation)": "66.000"
+      },
+      "impact": "Il Product Manager e Finance usano volumi diversi: l'NPV poggia su numeri non concordati (-8% ricavi)."
+    },
+    {
+      "id": "bom_vs_target",
+      "label": "Costo BOM vs target",
+      "severity": "major",
+      "status": "fail",
+      "documents": [
+        "POC architecture & BOM",
+        "Business Requirements Rev1"
+      ],
+      "values": {
+        "POC architecture & BOM": "25,5 € (roll-up)",
+        "Business Requirements Rev1": "23,0 € (target)"
+      },
+      "impact": "BOM oltre il costo target: erosione del margine di contribuzione e dell'NPV."
+    }
+  ],
+  "governance_board": [
+    {
+      "id": "ingestion",
+      "role": "Document Ingestion & Alignment",
+      "role_it": "Gestore Documenti & Allineamento",
+      "emoji": "📥",
+      "focus": "Importa file eterogenei (Excel, PDF, Word, Markdown), estrae metadati (data, autore, versione, codice prodotto) e tabelle, verifica la struttura formale per gate e riconcilia i dati numerici tra documenti diversi (coerenza cross-documentale).",
+      "raci_col": null,
+      "owns": [
+        "Ingestion multiformato (Word, Excel, PDF)",
+        "Coerenza cross-documento"
+      ],
+      "score": 50,
+      "verdict": "not_ready",
+      "summary": "Ingestion & Alignment: pacchetto formalmente completo (11/11) ma 4 incoerenze cross-documento bloccanti su date, budget, volumi e costo BOM.",
+      "strengths": [
+        "Tutti gli 11 deliverable del gate sono stati caricati e parsati"
+      ],
+      "gaps": [
+        "Data di lancio: Q1 2027 (Business Case) vs Q3 2027 (Plan)",
+        "Budget sviluppo: 700k (BC) vs 740k (Budget)",
+        "Volumi: 72k (Requirements) vs 66k (Business Case)",
+        "Costo: BOM 25,5 € vs target 23 €"
+      ],
+      "actions": [
+        "Riconciliare i 4 disallineamenti prima del comitato",
+        "Congelare un unico set di numeri condiviso PdM/Finance/R&D"
+      ]
+    },
+    {
+      "id": "pm",
+      "role": "Project Manager",
+      "role_it": "Project Manager",
+      "emoji": "📋",
+      "focus": "Coerenza di tempistiche (Gantt), milestone e WBS; valutazione rischi di progetto e mitigazioni; budget di progetto e baseline.",
+      "raci_col": "Project Manager",
+      "owns": [
+        "Risk and Mitigation Plan",
+        "Detailed Plan G1->G2",
+        "Project Budget G1->G2"
+      ],
+      "score": 58,
+      "verdict": "not_ready",
+      "summary": "Project Manager: pianificazione presente ma la certificazione MID non e' sul piano come long-lead e restano incoerenze su date e budget.",
+      "strengths": [
+        "Fasi G1->G2 con milestone verificabili",
+        "Capex/Opex separati"
+      ],
+      "gaps": [
+        "Overall Plan G2->G6 non flagga la certificazione MID (long-lead ~5 mesi)",
+        "Data di lancio in conflitto col Business Case",
+        "Budget non riconciliato (740k vs 700k)"
+      ],
+      "actions": [
+        "Inserire l'iter MID come long-lead sul critical path",
+        "Allineare data di lancio e budget tra i documenti"
+      ]
+    },
+    {
+      "id": "pdm",
+      "role": "Product Manager",
+      "role_it": "Product Manager",
+      "emoji": "🎯",
+      "focus": "Allineamento strategico, benchmark competitor, market share, definizione della gamma e dei requisiti business (volumi, prezzo, costo, margine target).",
+      "raci_col": "Product Manager",
+      "owns": [
+        "Business Requirements Rev1",
+        "Product Requirements Rev1",
+        "Benchmark",
+        "Business Case"
+      ],
+      "score": 60,
+      "verdict": "needs_work",
+      "summary": "Product Manager: visione di mercato chiara ma i requisiti business poggiano su volumi non concordati con Finance e ignorano lo scostamento BOM.",
+      "strengths": [
+        "Posizionamento competitivo e quota target con fonte",
+        "Requisiti tecnici/funzionali solidi"
+      ],
+      "gaps": [
+        "Volumi 72k vs 66k del Business Case (Finance)",
+        "Categoria normativa dei Product Requirements vuota (MID/EMC)",
+        "Business Case di stima privo di NPV/IRR"
+      ],
+      "actions": [
+        "Concordare un unico volume a regime con Finance",
+        "Compilare la categoria normativa con MID/EN 50470/EMC"
+      ]
+    },
+    {
+      "id": "rnd",
+      "role": "R&D",
+      "role_it": "R&D",
+      "emoji": "🔬",
+      "focus": "Fattibilita tecnica, architettura di prodotto, maturita del POC e costo della BOM (Bill of Materials) rispetto al costo target.",
+      "raci_col": "R&D",
+      "owns": [
+        "POC architecture & BOM",
+        "Product Requirements Rev1 (R)"
+      ],
+      "score": 62,
+      "verdict": "needs_work",
+      "summary": "R&D: fattibilita' tecnica solida ma la BOM e' sopra il costo target e il metering IC e' single-source non flaggato.",
+      "strengths": [
+        "Architettura a blocchi chiara e POC funzionante",
+        "BOM dettagliata con costi unitari"
+      ],
+      "gaps": [
+        "Roll-up BOM 25,5 € vs target 23 € (-2,5 €/u di margine)",
+        "Metering IC single-source: rischio fornitura non valutato"
+      ],
+      "actions": [
+        "Riprogettare/rinegoziare per rientrare a 23 €/u",
+        "Qualificare una seconda fonte per il metering IC"
+      ]
+    },
+    {
+      "id": "finance",
+      "role": "Finance (Controllo di Gestione)",
+      "role_it": "Finance",
+      "emoji": "💰",
+      "focus": "Solidita del Business Case: flussi di cassa, NPV, IRR, Payback Period; conformita ai target finanziari GEWISS; prezzi di trasferimento e margini.",
+      "raci_col": "Finance",
+      "owns": [
+        "Business Case (Targets & Estimation)",
+        "Project Budget (R)",
+        "Business Requirements (R)"
+      ],
+      "score": 52,
+      "verdict": "not_ready",
+      "summary": "Finance: l'impianto economico esiste ma il Business Case e' incompleto (no NPV/IRR/sensitivita) e poggia su input incoerenti: non approvabile.",
+      "strengths": [
+        "Ricavi, ASP e margine di contribuzione espliciti"
+      ],
+      "gaps": [
+        "Manca il calcolo NPV/IRR e l'analisi di sensitivita",
+        "Budget incoerente (700k vs 740k)",
+        "Volumi incoerenti con i Business Requirements (66k vs 72k)"
+      ],
+      "actions": [
+        "Completare NPV, IRR, payback e sensitivita al WACC GEWISS",
+        "Riconciliare investimento e volumi su un unico set"
+      ]
+    },
+    {
+      "id": "lab",
+      "role": "Laboratory & Certifications",
+      "role_it": "Laboratorio & Certificazioni",
+      "emoji": "🧪",
+      "focus": "Standard applicabili (IEC/EN), pianificazione dei test di laboratorio e iter di certificazione esterna long-lead (es. MID per i contatori, EMC, RED, LVD).",
+      "raci_col": "Laboratory",
+      "owns": [
+        "Standard & certificazioni (Consulted)"
+      ],
+      "score": 36,
+      "verdict": "not_ready",
+      "summary": "Laboratory & Certifications: senza pianificazione dell'iter MID non e' possibile prenotare il laboratorio accreditato: lead time (~5 mesi) sul percorso critico.",
+      "strengths": [],
+      "gaps": [
+        "Nessun riferimento a MID (2014/32/UE), EN 50470, EMC nei Product Requirements",
+        "Iter di certificazione non pianificato ne flaggato come long-lead",
+        "Slot di laboratorio non prenotati: rischio +5 mesi sul lancio"
+      ],
+      "actions": [
+        "Definire il piano di test e l'iter MID (modulo B+D)",
+        "Prenotare gli slot del laboratorio accreditato"
+      ]
+    },
+    {
+      "id": "quality",
+      "role": "Quality & Compliance",
+      "role_it": "Quality & Compliance",
+      "emoji": "✅",
+      "focus": "Conformita normativa (marcatura CE, RoHS/REACH), risk management e Acceptable Quality Levels (AQL).",
+      "raci_col": "Quality",
+      "owns": [
+        "Risk & Compliance (Consulted)"
+      ],
+      "score": 44,
+      "verdict": "not_ready",
+      "summary": "Quality & Compliance: copertura compliance assente (CE/RoHS/REACH) e rischi normativi non mappati: gate non sostenibile sul piano della conformita'.",
+      "strengths": [
+        "Rischi tecnici e di mercato presenti nel Risk Plan"
+      ],
+      "gaps": [
+        "Nessuna copertura CE / RoHS / REACH",
+        "Rischi normativi assenti dal Risk and Mitigation Plan",
+        "Nessuna metrica AQL definita"
+      ],
+      "actions": [
+        "Integrare i rischi normativi (MID, EMC, RoHS/REACH) nel Risk Plan",
+        "Definire le metriche AQL per la produzione"
+      ]
+    }
+  ],
+  "top_actions": [
+    "Pianificare l'iter di certificazione MID (modulo B+D, ~5 mesi) come long-lead sul critical path e prenotare il laboratorio accreditato: e' il blocco critico del gate.",
+    "Riportare la BOM al costo target di 23 €/u (riprogettazione o rinegoziazione fornitura): e' il singolo gap con il maggiore impatto sull'NPV.",
+    "Concordare un unico volume a regime tra Product Manager (72k) e Finance (66k) e aggiornare il Business Case.",
+    "Allineare la data di lancio (Q1 vs Q3 2027) e il budget di sviluppo (700k vs 740k) tra Business Case e Project Plan.",
+    "Completare il Business Case con NPV, IRR, payback e analisi di sensitivita; compilare la categoria normativa dei Product Requirements."
+  ],
+  "simulation": {
+    "baseline": {
+      "currency": "EUR",
+      "project": "New Energy Metering",
+      "wacc": 0.1,
+      "horizon_years": 5,
+      "investment": 760000,
+      "asp_net": 36.0,
+      "unit_cost": 23.0,
+      "unit_margin": 13.0,
+      "annual_volumes": [
+        20000,
+        40000,
+        62000,
+        72000,
+        72000
+      ],
+      "fixed_opex_annual": 300000,
+      "team_fte": 6.0,
+      "fte_monthly_cost": 5200,
+      "launch_label": "Q3 2027"
+    },
+    "gaps": [
+      {
+        "id": "certification_unplanned",
+        "label": "Iter MID/certificazione non pianificato",
+        "delay_months": 5,
+        "extra_opex": 40000,
+        "severity": "critical",
+        "why": "Il contatore e' un dispositivo soggetto a certificazione metrologica MID (Direttiva 2014/32/UE) + EMC: il Product Requirements Rev1 lascia vuota la categoria Normativa e l'Overall Plan G2->G6 non flagga la certificazione come long-lead. Senza prenotare gli slot del laboratorio accreditato, l'iter (modulo B+D, ~5 mesi) finisce sul percorso critico e prolunga il team."
+      },
+      {
+        "id": "bom_over_target",
+        "label": "BOM oltre il costo target (25,5 vs 23,0 €)",
+        "bom_delta_pct": 11,
+        "severity": "major",
+        "why": "Il roll-up della BOM del POC e' 25,5 € contro il costo prodotto target di 23,0 € dei Business Requirements: su un prodotto a basso margine (13 €/u) un +11% di costo erode ~2,5 €/u di margine su tutto il volume — l'impatto NPV piu' grande dell'intero gate."
+      },
+      {
+        "id": "volume_mismatch",
+        "label": "Volumi incoerenti (PdM 72k vs Finance 66k)",
+        "volume_delta_pct": -8,
+        "severity": "major",
+        "why": "I Business Requirements (Product Manager) assumono 72.000 u/anno a regime, ma il Business Case su stima (Finance) ne usa 66.000: la governance allinea al caso conservativo (-8% sui ricavi)."
+      },
+      {
+        "id": "launch_date_inconsistency",
+        "label": "Incoerenza data di lancio (Q1 vs Q3 2027)",
+        "delay_months": 1,
+        "severity": "major",
+        "why": "Il Business Case indica un lancio Q1 2027, il Detailed Plan G1->G2 indica Q3 2027: allineamento al caso conservativo con ulteriore slittamento dei flussi."
+      },
+      {
+        "id": "budget_inconsistency",
+        "label": "Budget di sviluppo non riconciliato (700k vs 740k)",
+        "extra_opex": 15000,
+        "severity": "major",
+        "why": "Budget di sviluppo divergente tra Business Case (700k) e Project Budget G1->G2 (740k): contingenza di riconciliazione finche' i numeri non sono allineati."
+      }
+    ],
+    "coherence_flags": [],
+    "headline": "I gap rilevati generano uno slittamento stimato di 6 mesi: l'NPV scende da +595k a -380k EUR (-975k, -164%).",
+    "computed": {
+      "baseline_npv": 594922,
+      "scenario_npv": -380337,
+      "npv_delta": -975260,
+      "npv_delta_pct": -163.9,
+      "delay_months": 6.0,
+      "payback_baseline": 3.12,
+      "payback_scenario": null,
+      "below_breakeven": true
+    }
+  },
+  "overall_score": 56,
+  "status": "not_ready"
+}
